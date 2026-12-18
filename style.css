@@ -7,6 +7,20 @@
   box-sizing: border-box;
 }
 
+:root {
+  --main-brown: #49382c;
+  --dark-brown: #35271f;
+  --wood: #8b7058;
+  --light-wood: #e9dfd2;
+  --cream: #f6f2eb;
+  --white: #fffefa;
+  --green: #68765a;
+  --text: #302b26;
+  --sub-text: #81786e;
+  --border: #e5ddd2;
+  --danger: #a9473e;
+}
+
 body {
   margin: 0;
   font-family:
@@ -14,10 +28,10 @@ body {
     Arial,
     "Noto Sans JP",
     sans-serif;
-  background-color: #f7f7f5;
-  color: #222222;
-  line-height: 1.7;
-  letter-spacing: 0.03em;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.8;
+  letter-spacing: 0.035em;
 }
 
 /* =========================
@@ -25,25 +39,29 @@ body {
 ========================= */
 
 header {
-  background-color: #ffffff;
-  color: #222222;
+  background: linear-gradient(
+    135deg,
+    #49382c,
+    #30251e
+  );
+  color: var(--white);
   text-align: center;
-  padding: 35px 20px;
-  border-bottom: 1px solid #e8e8e8;
+  padding: 45px 20px;
+  border-bottom: 5px solid var(--wood);
 }
 
 header h1 {
   margin: 0;
   font-size: 30px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.15em;
 }
 
 header p {
-  margin: 8px 0 0;
-  color: #888888;
+  margin: 10px 0 0;
+  color: #d5c8b8;
   font-size: 13px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.15em;
 }
 
 /* =========================
@@ -64,15 +82,17 @@ h2 {
   font-size: 23px;
   font-weight: 700;
   margin-bottom: 25px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #dddddd;
-  border-left: none;
+  padding: 0 0 12px 14px;
+  border-bottom: 2px solid var(--light-wood);
+  border-left: 5px solid var(--wood);
+  color: var(--main-brown);
 }
 
 h3 {
   font-size: 17px;
   font-weight: 700;
   margin-top: 10px;
+  color: var(--main-brown);
 }
 
 /* =========================
@@ -80,12 +100,14 @@ h3 {
 ========================= */
 
 .notice {
-  background-color: #ffffff;
-  padding: 25px;
-  margin-bottom: 20px;
-  border: 1px solid #eeeeee;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+  position: relative;
+  background-color: var(--white);
+  padding: 25px 28px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--wood);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(65, 45, 30, 0.06);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -93,29 +115,38 @@ h3 {
 
 .notice:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 9px 22px rgba(65, 45, 30, 0.12);
 }
 
 .notice h3 {
-  margin: 8px 0;
-  font-size: 19px;
+  margin: 8px 0 10px;
+  font-size: 20px;
+  color: var(--main-brown);
 }
 
 .notice p {
-  color: #666666;
+  color: #665e55;
   font-size: 14px;
 }
 
 .notice img {
+  max-width: 100%;
+  max-height: 350px;
   object-fit: contain;
+  border-radius: 7px;
 }
 
 /* 日付 */
 
 .date {
+  display: inline-block;
   font-size: 12px !important;
-  color: #999999 !important;
+  color: var(--green) !important;
   letter-spacing: 0.08em;
+  font-weight: 600;
+  background-color: #edf0e8;
+  padding: 3px 10px;
+  border-radius: 20px;
 }
 
 /* =========================
@@ -128,8 +159,12 @@ h3 {
 }
 
 #noticeList > img {
-  max-height: 380px;
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 20px auto;
   object-fit: contain;
+  border-radius: 10px;
 }
 
 #noticeList h2 {
@@ -138,13 +173,13 @@ h3 {
 
 #noticeList h3 {
   font-size: 15px;
-  color: #888888;
+  color: var(--wood);
   margin-bottom: 3px;
 }
 
 #noticeList > div {
-  border-bottom: 1px solid #eeeeee;
-  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5px;
 }
 
 /* =========================
@@ -152,51 +187,58 @@ h3 {
 ========================= */
 
 .admin {
-  background-color: #ffffff;
-  padding: 35px;
-  border: 1px solid #eeeeee;
-  border-radius: 14px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.035);
+  background-color: var(--white);
+  padding: 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(65, 45, 30, 0.07);
 }
 
 .admin h3 {
   margin-top: 35px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--main-brown);
 }
 
-/* 入力欄 */
+/* =========================
+   入力欄
+========================= */
 
 label {
   display: block;
   margin-top: 20px;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--main-brown);
 }
 
 input,
 textarea {
   width: 100%;
-  padding: 13px 15px;
-  border: 1px solid #dddddd;
-  border-radius: 7px;
-  background-color: #fafafa;
-  color: #222222;
+  padding: 14px 16px;
+  border: 1px solid #d8cec1;
+  border-radius: 8px;
+  background-color: #faf8f4;
+  color: var(--text);
   font-size: 15px;
   font-family: inherit;
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #555555;
+  border-color: var(--wood);
   background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(139, 112, 88, 0.14);
 }
 
 textarea {
-  min-height: 120px;
+  min-height: 130px;
   resize: vertical;
 }
 
@@ -207,49 +249,79 @@ textarea {
 button {
   display: block;
   margin: 25px auto 10px;
-  padding: 12px 28px;
-  border: 1px solid #222222;
-  border-radius: 7px;
-  background-color: #222222;
+  padding: 13px 30px;
+  border: 1px solid var(--main-brown);
+  border-radius: 8px;
+  background-color: var(--main-brown);
   color: #ffffff;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   cursor: pointer;
+  box-shadow: 0 3px 7px rgba(53, 39, 31, 0.16);
   transition:
     background-color 0.2s ease,
-    color 0.2s ease,
-    opacity 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 button:hover {
-  background-color: #555555;
+  background-color: var(--wood);
+  border-color: var(--wood);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(53, 39, 31, 0.18);
+}
+
+button:active {
+  transform: translateY(0);
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
+
+/* 更新ボタン */
 
 #reloadButton {
   margin: 0 0 30px;
+  padding: 12px 25px;
+  background-color: var(--green);
+  border-color: var(--green);
 }
+
+#reloadButton:hover {
+  background-color: #526044;
+}
+
+/* 画像アップロード */
 
 #imageUploadButton {
   margin: 15px 0;
+  background-color: var(--green);
+  border-color: var(--green);
 }
 
-/* 削除ボタン */
+#imageUploadButton:hover {
+  background-color: #526044;
+}
+
+/* =========================
+   削除ボタン
+========================= */
 
 .deleteButton {
-  background-color: #ffffff;
-  color: #b3261e;
-  border: 1px solid #b3261e;
+  background-color: #fffafa;
+  color: var(--danger);
+  border: 1px solid #d9aaa5;
+  box-shadow: none;
   margin-top: 15px;
 }
 
 .deleteButton:hover {
-  background-color: #b3261e;
+  background-color: var(--danger);
+  border-color: var(--danger);
   color: #ffffff;
 }
 
@@ -261,7 +333,10 @@ button:disabled {
 #imageUploadMessage {
   text-align: center;
   font-size: 14px;
-  color: #666666;
+  color: var(--green);
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 7px;
 }
 
 /* =========================
@@ -270,13 +345,13 @@ button:disabled {
 
 footer {
   margin-top: 80px;
-  padding: 25px 15px;
-  background-color: #ffffff;
-  border-top: 1px solid #eeeeee;
+  padding: 28px 15px;
+  background-color: var(--dark-brown);
+  border-top: 4px solid var(--wood);
   text-align: center;
-  color: #999999;
+  color: #d5c8b8;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
 }
 
 /* =========================
@@ -286,11 +361,11 @@ footer {
 @media (max-width: 600px) {
 
   header {
-    padding: 28px 15px;
+    padding: 32px 15px;
   }
 
   header h1 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   main {
@@ -303,21 +378,21 @@ footer {
   }
 
   .notice {
-    padding: 18px;
-    margin-bottom: 15px;
+    padding: 19px;
+    margin-bottom: 17px;
   }
 
   .notice h3 {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .admin {
-    padding: 22px 17px;
+    padding: 23px 17px;
   }
 
   button {
     max-width: 100%;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   #reloadButton {
